@@ -1,0 +1,17 @@
+export const theme = {
+  brandName: 'Muḽo',
+  brand: 'mulo',
+  wordmarkPrefix: 'Mu',
+  wordmarkAccent: 'ḽ',
+  wordmarkSuffix: 'o',
+  productLabel: 'insure',
+  navy: '#0A1628',
+  teal: '#00B8A9',
+  green: '#1DB97A',
+  entityName: 'Muḽo Financial Services (Pty) Ltd',
+  fspNumber: '49169',
+  fspFull: 'Muḽo Financial Services (Pty) Ltd · FSP 49169 · Authorised Financial Services Provider',
+  fspShort: 'Muḽo Financial Services (Pty) Ltd · FSP 49169',
+  fspQuoteDisclosure: 'Quotes are indicative and subject to final underwriting. Muḽo Financial Services (Pty) Ltd, FSP 49169, obtains these quotes on your behalf.',
+  fspMandateDisclosure: 'Muḽo Financial Services (Pty) Ltd (FSP 49169)',
+}

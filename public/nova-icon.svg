@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 15 220 175">
+  <title>Nova</title>
+  <polygon points="150,150 260,152 260,158 150,156" fill="#E5432C"/>
+  <path d="M300,180 Q300,70 322,55 Q344,70 344,180 Z" fill="#F5B942"/>
+  <path d="M340,180 Q340,45 375,25 Q410,45 410,180 Z" fill="#F5B942"/>
+  <line x1="255" y1="170" x2="418" y2="45" stroke="#E5432C" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="405,55 440,25 415,68" fill="#E5432C"/>
+</svg>

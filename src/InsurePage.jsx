@@ -2,13 +2,28 @@
  * Muḽo Insure — InsurePage.jsx
  * Full standalone page at mulo.co.za/insure
  * Includes: Landing → Products → ID Verify → WhatsApp → OTP → Register → Quote Journey
+ 
  */
+import { theme as muloTheme } from './themes/mulo'
+import { theme as novaTheme } from './themes/nova'
+const theme = import.meta.env.VITE_BRAND === 'nova' ? novaTheme : muloTheme
+function Wordmark({fontSize, color, labelSize, labelColor}) {
+  return (
+    <span style={{fontFamily:"'Sora',sans-serif",fontWeight:800,fontSize,color}}>
+      {theme.wordmarkPrefix}
+      {theme.wordmarkAccent && <span style={{color:theme.teal}}>{theme.wordmarkAccent}</span>}
+      {theme.wordmarkSuffix}
+      {theme.productLabel && <span style={{fontSize:labelSize,fontWeight:600,color:labelColor}}> {theme.productLabel}</span>}
+    </span>
+  )
+}
+
 import React, { useState, useEffect, useRef } from 'react'
 
 const API = 'https://z30zl849k8.execute-api.af-south-1.amazonaws.com/prod'
-const NAVY = '#0A1628'
-const TEAL = '#00B8A9'
-const GREEN = '#1DB97A'
+const NAVY = theme.navy
+const TEAL = theme.teal
+const GREEN = theme.green
 
 // ─── SA ID validator ───────────────────────────────────────────────────────
 function validateSAID(id) {
@@ -140,9 +155,9 @@ const Nav = ({onBack,showBack}) => (
   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'18px 20px 12px',borderBottom:'1px solid rgba(255,255,255,0.07)'}}>
     <div style={{display:'flex',alignItems:'center',gap:10}}>
       {showBack && <button onClick={onBack} style={{width:32,height:32,borderRadius:8,background:'#fff',border:'1.5px solid #E2E9F0',color:'#0A1628',fontSize:16,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 2px 8px rgba(0,0,0,0.06)'}}>←</button>}
-      <div style={{fontFamily:"'Sora',sans-serif",fontSize:18,fontWeight:800,color:'#fff'}}>Mu<span style={{color:TEAL}}>ḽ</span>o <span style={{fontSize:11,fontWeight:600,color:'rgba(255,255,255,0.4)'}}>insure</span></div>
+      <div><Wordmark fontSize={18} color={'#fff'} labelSize={11} labelColor={'rgba(255,255,255,0.4)'} /></div>
     </div>
-    <div style={{fontSize:10,color:'rgba(255,255,255,0.3)'}}>FSP 49169</div>
+    <div style={{fontSize:10,color:'rgba(255,255,255,0.3)'}}>FSP {theme.fspNumber}</div>
   </div>
 )
 
@@ -158,7 +173,7 @@ const StepHeader = ({title,subtitle,step,total,onBack}) => (
         <div className="ip-header-title">{title}</div>
         {subtitle && <div className="ip-header-sub">{subtitle}</div>}
       </div>
-      <div style={{fontFamily:"'Sora',sans-serif",fontWeight:800,fontSize:14,color:'#0A1628'}}>Mu<span style={{color:TEAL}}>ḽ</span>o <span style={{fontSize:10,fontWeight:600,color:'#8FA3BE'}}>insure</span></div>
+      <div><Wordmark fontSize={14} color={NAVY} labelSize={10} labelColor={'#8FA3BE'} /></div>
     </div>
     <div className="ip-progress"><div className="ip-progress-fill" style={{width:`${(step/total)*100}%`}}/></div>
   </>
@@ -417,10 +432,10 @@ export default function InsurePage() {
           🏆 South Africa's only cashback insurance platform
         </div>
         <h1 style={{fontFamily:"'Sora',sans-serif",fontSize:26,fontWeight:800,lineHeight:1.15,margin:'0 0 14px',color:'#fff'}}>
-          Anyone can compare insurance.<br/><span style={{color:TEAL}}>Only Muḽo pays you for it.</span>
+          Anyone can compare insurance.<br/><span style={{color:TEAL}}>Only {theme.brandName} pays you for it.</span>
         </h1>
         <p style={{fontSize:15,color:'rgba(255,255,255,0.65)',lineHeight:1.6,margin:'0 0 8px'}}>
-          Insure your car, home or contents through Muḽo and earn your first month's premium back — guaranteed. Every time.
+          Insure your car, home or contents through {theme.brandName} and earn your first month's premium back — guaranteed. Every time.
         </p>
         <p style={{fontSize:13,color:'rgba(255,255,255,0.45)',lineHeight:1.6,margin:'0 0 20px',fontStyle:'italic'}}>
           The smart move isn't just finding a better rate. It's getting paid when you find it.
@@ -474,7 +489,7 @@ export default function InsurePage() {
         </div>
       ))}
       <div style={{textAlign:'center',fontSize:10,color:'#C5D0DC',paddingTop:20,lineHeight:1.6}}>
-        Muḽo Financial Services (Pty) Ltd · FSP 49169 · Authorised Financial Services Provider
+        {theme.fspFull}
       </div>
     </div>
     </>
@@ -722,7 +737,7 @@ export default function InsurePage() {
             <input className="ip-input" type={showPass?'text':'password'} placeholder="Min. 8 characters" value={authPass} onChange={e=>setAuthPass(e.target.value)}/>
             {authPass.length>0&&<div style={{display:'flex',gap:4,marginTop:8}}>{[authPass.length>=8,/[A-Z]/.test(authPass),/[0-9]/.test(authPass)].map((ok,i)=><div key={i} style={{flex:1,height:3,borderRadius:99,background:ok?TEAL:'rgba(255,255,255,0.1)',transition:'background .3s'}}/>)}</div>}
           </div>
-          <div style={{fontSize:11,color:'#8FA3BE',lineHeight:1.6,marginBottom:8}}>By creating an account you agree to Muḽo's Terms of Service and Privacy Policy. Your information is processed in terms of POPIA.</div>
+          <div style={{fontSize:11,color:'#8FA3BE',lineHeight:1.6,marginBottom:8}}>By creating an account you agree to {theme.brandName}'s Terms of Service and Privacy Policy. Your information is processed in terms of POPIA.</div>
         </div>
         <div className="ip-bottom">
           <button className="ip-btn" disabled={!ready||authPhase==='checking'} onClick={handleRegister}>{authPhase==='checking'?'Creating account…':'Get my free quotes →'}</button>
@@ -1239,7 +1254,7 @@ export default function InsurePage() {
 
           <div style={{background:'#fff',border:'1px solid #E2E9F0',borderRadius:12,padding:14,marginBottom:8}}>
             <div style={{fontSize:12,color:'#8FA3BE',lineHeight:1.6}}>
-              Quotes are indicative and subject to final underwriting. Muḽo Financial Services (Pty) Ltd, FSP 49169, obtains these quotes on your behalf.
+              {theme.fspQuoteDisclosure}
             </div>
           </div>
         </div>
@@ -1410,7 +1425,7 @@ export default function InsurePage() {
           <div style={{background:'#fff',border:'1px solid #E2E9F0',borderRadius:12,padding:14,marginBottom:8}}>
             <div style={{fontSize:12,fontWeight:600,color:'rgba(255,255,255,0.6)',marginBottom:6}}>Debit order mandate</div>
             <div style={{fontSize:11,color:'#8FA3BE',lineHeight:1.6}}>
-              By clicking "Confirm & bind policy" below, you authorise Muḽo Financial Services (Pty) Ltd (FSP 49169) to debit your account with R{totalPremium.toLocaleString()}/month for the above insurance policies. This mandate is subject to NAEDO/DebiCheck rules.
+              By clicking "Confirm & bind policy" below, you authorise {theme.fspMandateDisclosure} to debit your account with R{totalPremium.toLocaleString()}/month for the above insurance policies. This mandate is subject to NAEDO/DebiCheck rules.
             </div>
           </div>
           <div style={{background:'#fff',border:'1px solid #E2E9F0',borderRadius:12,padding:14,marginBottom:8}}>
@@ -1493,11 +1508,11 @@ export default function InsurePage() {
         </div>
 
         <button className="ip-btn" onClick={()=>window.location.href='/'} style={{marginBottom:12}}>
-          Back to Muḽo →
+          Back to {theme.brandName} →
         </button>
         <button onClick={()=>window.location.href='/insure/dashboard'} style={{width:'100%',padding:'15px',background:'linear-gradient(135deg,#00B8A9,#1A73E8)',border:'none',borderRadius:14,color:'#fff',fontSize:15,fontWeight:600,cursor:'pointer',marginBottom:12,boxShadow:'0 8px 24px rgba(0,184,169,0.35)'}}>Go to my dashboard →</button>
         <div style={{fontSize:11,color:'#8FA3BE',lineHeight:1.6}}>
-          Muḽo Financial Services (Pty) Ltd · FSP 49169<br/>Authorised Financial Services Provider
+          {theme.fspShort}<br/>Authorised Financial Services Provider
         </div>
       </div>
     </>

@@ -1,0 +1,17 @@
+export const theme = {
+  brandName: 'Nova',
+  brand: 'nova',
+  wordmarkPrefix: 'Nova',
+  wordmarkAccent: '',
+  wordmarkSuffix: '',
+  productLabel: '',
+  navy: '#164752',
+  teal: '#F1652E',
+  green: '#3E8FA0',
+  entityName: 'Nova Connect Solutions (Pty) Ltd',
+  fspNumber: '54481',
+  fspFull: 'Nova Connect Solutions (Pty) Ltd · FSP 54481 · Authorised Financial Services Provider',
+  fspShort: 'Nova Connect Solutions (Pty) Ltd · FSP 54481',
+  fspQuoteDisclosure: 'Quotes are indicative and subject to final underwriting. Nova Connect Solutions (Pty) Ltd, FSP 54481, obtains these quotes on your behalf.',
+  fspMandateDisclosure: 'Nova Connect Solutions (Pty) Ltd (FSP 54481)',
+}
