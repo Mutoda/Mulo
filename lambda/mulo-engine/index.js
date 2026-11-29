@@ -1120,7 +1120,7 @@ const bcrypt = require('bcryptjs');
         const clientRes = await db.query(
           `INSERT INTO insure_clients (id_number_hash, first_name, last_name, email_plain, cellphone, password_hash)
            VALUES ($1, $2, $3, $4, $5, $6)
-           ON CONFLICT (id_number_hash) DO UPDATE SET first_name=EXCLUDED.first_name, last_name=EXCLUDED.last_name, email_plain=EXCLUDED.email_plain, cellphone=EXCLUDED.cellphone, password_hash=COALESCE(EXCLUDED.password_hash, insure_clients.password_hash)
+           ON CONFLICT (id_number_hash) DO UPDATE SET id_number_hash = insure_clients.id_number_hash
            RETURNING id`,
           [hashId(id_number), first_name||null, last_name||null, email||null, cellphone||null, password ? await require('bcryptjs').hash(password, 12) : null]
         );
