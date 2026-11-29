@@ -104,6 +104,29 @@ const MOCK_QUOTES = {
   ],
 }
 
+// ─── Insurer logo with lettered fallback ───────────────────────────────────
+function InsurerLogo({src, name, size=32}) {
+  const initial = (name||'?').trim().charAt(0).toUpperCase()
+  return (
+    <div style={{width:size,height:size,borderRadius:8,background:'#F7F9FC',border:'1px solid #E2E9F0',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
+      {src ? <img src={src} width={size-8} height={size-8} style={{objectFit:'contain'}} onError={e=>{e.target.style.display='none';e.target.nextSibling.style.display='block'}}/> : null}
+      <span style={{display:src?'none':'block',fontFamily:"'Sora',sans-serif",fontWeight:800,fontSize:Math.round(size*0.45),color:NAVY}}>{initial}</span>
+    </div>
+  )
+}
+
+// ─── Brand-specific insurer panel (Nova swaps/hides; Muḽo unchanged) ───────
+const PANEL_RENAME = theme.insurerRename || {}
+const PANEL_HIDE   = theme.insurerHide || []
+const PANEL_CHIPS  = theme.panelChips || ['Absa','Pineapple','Naked','King Price','MiWay']
+const applyPanel = (list, key) => list
+  .filter(e => !PANEL_HIDE.includes(e[key]))
+  .map(e => PANEL_RENAME[e[key]] ? {...e, [key]: PANEL_RENAME[e[key]].name, logo: PANEL_RENAME[e[key]].logo} : e)
+INSURERS.splice(0, INSURERS.length, ...applyPanel(INSURERS, 'name'))
+Object.keys(MOCK_QUOTES).forEach(k => {
+  MOCK_QUOTES[k].splice(0, MOCK_QUOTES[k].length, ...applyPanel(MOCK_QUOTES[k], 'insurer'))
+})
+
 // ─── Global CSS ────────────────────────────────────────────────────────────
 const GS = `
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -446,7 +469,7 @@ export default function InsurePage() {
           <div style={{display:'flex',gap:8,animation:'insurerScroll 22s linear infinite',width:'max-content'}}>
             {[['https://www.absa.co.za/favicon.ico','Absa'],['https://www.pineapple.co.za/favicon.ico','Pineapple'],['https://www.nedbank.co.za/favicon.ico','Nedbank'],['https://www.oldmutual.co.za/favicon.ico','Old Mutual'],['https://www.miway.co.za/favicon.ico','MiWay'],['https://www.momentum.co.za/favicon.ico','Momentum'],['https://www.kingprice.co.za/favicon.ico','King Price'],['https://www.iwyze.co.za/favicon.ico','iWYZE'],
               ['https://www.absa.co.za/favicon.ico','Absa'],['https://www.pineapple.co.za/favicon.ico','Pineapple'],['https://www.nedbank.co.za/favicon.ico','Nedbank'],['https://www.oldmutual.co.za/favicon.ico','Old Mutual'],['https://www.miway.co.za/favicon.ico','MiWay'],['https://www.momentum.co.za/favicon.ico','Momentum'],['https://www.kingprice.co.za/favicon.ico','King Price'],['https://www.iwyze.co.za/favicon.ico','iWYZE']
-            ].map(([src,n],i)=>(
+            ].filter(([src,n])=>!PANEL_HIDE.includes(n)).map(([src,n],i)=>(
               <div key={i} style={{display:'flex',alignItems:'center',gap:6,background:'rgba(255,255,255,0.07)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:99,padding:'5px 12px',whiteSpace:'nowrap',flexShrink:0}}>
                 <img src={src} width={16} height={16} style={{borderRadius:3,objectFit:'contain',background:'#fff',padding:2}} onError={e=>e.target.style.display='none'}/>
                 <span style={{fontSize:11,fontWeight:600,color:'rgba(255,255,255,0.7)'}}>{n}</span>
@@ -1182,10 +1205,10 @@ export default function InsurePage() {
           <div style={{display:'flex',justifyContent:'center',marginBottom:24}}>
             <div style={{width:48,height:48,border:`3px solid rgba(255,255,255,0.1)`,borderTop:`3px solid ${TEAL}`,borderRadius:'50%',animation:'spin .8s linear infinite'}}/>
           </div>
-          <div style={{fontSize:15,fontWeight:600,color:'#0A1628',marginBottom:8}}>Comparing quotes from 8 insurers…</div>
+          <div style={{fontSize:15,fontWeight:600,color:'#0A1628',marginBottom:8}}>Comparing quotes from {theme.panelCount||8} insurers…</div>
           <div style={{fontSize:13,color:'#8FA3BE'}}>Ranking by value, claims reputation and cashback</div>
           <div style={{marginTop:24,display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
-            {['Absa','Pineapple','Naked','King Price','MiWay'].map(n=>(
+            {PANEL_CHIPS.map(n=>(
               <div key={n} style={{background:'rgba(255,255,255,0.06)',borderRadius:99,padding:'4px 10px',fontSize:11,color:'rgba(255,255,255,0.4)'}}>{n}</div>
             ))}
           </div>
@@ -1224,7 +1247,7 @@ export default function InsurePage() {
                   onClick={()=>setSelectedQuotes(prev=>{const n={...prev};selected.forEach(code=>{if(r.quotes[code])n[code]=r.quotes[code]});return n})}>
                   {idx===0&&<div style={{fontSize:10,fontWeight:700,color:TEAL,textTransform:'uppercase',letterSpacing:.5,marginBottom:8}}>⭐ Best price</div>}
                   <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:10}}>
-                    <img src={sampleQ?.logo} width={32} height={32} style={{borderRadius:8,objectFit:'contain',background:'#F7F9FC',padding:4,border:'1px solid #E2E9F0'}} onError={e=>e.target.style.display='none'}/>
+                    <InsurerLogo src={sampleQ?.logo} name={sampleQ?.insurer} size={32}/>
                     <div style={{flex:1}}>
                       <div style={{fontSize:15,fontWeight:700,color:'#0A1628'}}>{r.insurer}</div>
                       <div style={{fontSize:11,color:'#8FA3BE'}}>⭐ {r.minRating} · {selected.length} product{selected.length>1?'s':''} covered</div>

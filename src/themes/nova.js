@@ -1,6 +1,10 @@
 export const theme = {
   brandName: 'Nova',
   brand: 'nova',
+  insurerRename: {},
+  insurerHide: ['Naked Insurance', 'MiWay'],
+  panelChips: ['Absa', 'Pineapple', 'King Price'],
+  panelCount: 4,
   wordmarkPrefix: 'Nova',
   wordmarkAccent: '',
   wordmarkSuffix: '',
