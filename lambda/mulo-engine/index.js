@@ -305,7 +305,7 @@ const sendWhatsAppOtp = async (cellphone, otp) => {
     })
   });
   const data = await res.json();
-  console.log('WhatsApp send result:', JSON.stringify(data));
+  console.log('WhatsApp send:', res.status, data?.error?.code || 'ok');
   return data;
 };
 
@@ -321,7 +321,7 @@ const sendOtp = async (body) => {
       "INSERT INTO audit_log (entity, action, actor, payload) VALUES ('otp', 'send', $1, $2)",
       [hash, JSON.stringify({ otp_hash: hashId(otp), expires_at: new Date(Date.now() + 10 * 60 * 1000), cellphone })]
     );
-    console.log(`OTP CODE FOR ${cellphone}: ${otp}`);
+    // OTP codes are never logged
     await sendWhatsAppOtp(cellphone, otp);
     return resp(200, { sent: true, success: true, message: `OTP sent to ${cellphone}` });
   } finally {
@@ -342,7 +342,7 @@ const verifyOtp = async (body) => {
        ORDER BY ctid DESC LIMIT 1`,
       [hash]
     );
-    console.log("audit_log rows:", result.rows.length, JSON.stringify(result.rows[0]?.payload));
+    console.log('OTP lookup rows:', result.rows.length);
     if (result.rows.length === 0) return resp(400, { error: 'OTP not found. Please request a new code.' });
     const payload = result.rows[0].payload;
     const { otp_hash, expires_at } = payload;
@@ -558,7 +558,7 @@ exports.handler = async (event) => {
   let body = {};
   try { body = event.body ? (typeof event.body === 'string' ? JSON.parse(event.body) : event.body) : {}; } catch(e) {}
 
-  console.log(`${method} ${path}`, JSON.stringify(body));
+  console.log(`${method} ${path}`);
 
   try {
     if (path.endsWith('/verify-id') && method === 'POST') return await verifyId(body);
@@ -722,7 +722,7 @@ const bcrypt = require('bcryptjs');
     }
     if (path.endsWith('/smile-callback') && method === 'POST') {
       // Smile ID posts verification result here
-      console.log('Smile callback received:', JSON.stringify(body));
+      console.log('Smile callback received');
       const { ResultCode, IDNumber, Actions } = body;
       if (!IDNumber) return resp(200, { received: true });
       const verified = ResultCode === '0990' || Actions?.Verify_ID_Against_ID_Authority === 'Verified' || ResultCode === '1014';
